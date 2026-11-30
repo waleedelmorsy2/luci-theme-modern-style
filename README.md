@@ -2,8 +2,31 @@
 
 A refreshed **Material-style** theme for OpenWrt LuCI with a persistent light/dark mode, a device overview promo card, and a cleaner, more accessible interface.
 
-![Modern Style (light)](docs/preview-light.png)
-![Modern Style (dark)](docs/preview-dark.png)
+## Screenshots
+
+### Overview — light
+
+![Modern Style overview in light mode](docs/preview-light.png)
+
+### Overview — dark
+
+![Modern Style overview in dark mode](docs/preview-dark.png)
+
+### Navigation dropdown — light
+
+![Modern Style navigation dropdown in light mode](docs/preview-menu-light.png)
+
+### Navigation dropdown — dark
+
+![Modern Style navigation dropdown in dark mode](docs/preview-menu-dark.png)
+
+### Login — light
+
+![Modern Style login page in light mode](docs/preview-login-light.png)
+
+### Login — dark
+
+![Modern Style login page in dark mode](docs/preview-login-dark.png)
 
 ## Features
 
