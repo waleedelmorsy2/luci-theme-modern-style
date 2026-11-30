@@ -1,11 +1,13 @@
 {#
-	Material is a clean HTML5 theme for LuCI. It is based on luci-theme-bootstrap and MUI
+	Modern Style is a clean HTML5 theme for LuCI. It is based on
+	luci-theme-material, luci-theme-bootstrap and MUI.
 
-	luci-theme-material
-	Copyright 2015-2017 Lutty Yang <lutty@wcan.in>
+	luci-theme-modern-style
+	Copyright 2015-2017 Lutty Yang <lutty@wcan.in> (luci-theme-material)
+	Modern Style modifications by the luci-theme-modern-style contributors.
 
 	Have a bug? Please create an issue here on GitHub!
-	https://github.com/LuttyYang/luci-theme-material/issues
+	https://github.com/waleedelmorsy2/luci-theme-modern-style/issues
 
 	luci-theme-bootstrap:
 	Copyright 2008 Steven Barth <steven@midlink.org>
@@ -22,22 +24,34 @@
 	const boardinfo = ubus.call('system', 'board') ?? {};
 	const sysinfo = ubus.call('system', 'info') ?? {};
 	const memory_mb = int((sysinfo.memory_total ?? 0) / 1048576);
-	const selectedTheme = config?.main?.theme ?? '';
-	const darkpref = (selectedTheme == 'ModernStyleDark' ? 'true' : (selectedTheme == 'ModernStyleLight' ? 'false' : null));
+	const darkpref = (theme == 'modernstyle-dark' ? 'true' : (theme == 'modernstyle-light' ? 'false' : null));
 
 	http.prepare_content('text/html; charset=UTF-8');
 -%}
 
 <!DOCTYPE html>
-<html lang="{{ dispatcher.lang }}" {{ darkpref ? `data-darkmode="${darkpref}"` : '' }}>
+<html lang="{{ dispatcher.lang }}" data-theme-variant="{{ entityencode(theme ?? '', true) }}" {{ darkpref ? `data-darkmode="${darkpref}"` : '' }}>
 <head>
 <meta charset="utf-8">
 <script>
 	/* Apply the stored/UCI/system color scheme before the stylesheet loads. */
 	(function() {
 		var stored = null;
+		var storedVariant = null;
+		var variant = document.documentElement.getAttribute('data-theme-variant') || 'auto';
 		var configured = {{ darkpref ?? 'null' }};
-		try { stored = localStorage.getItem('luci-material-theme'); } catch (e) {}
+		try {
+			stored = localStorage.getItem('luci-modernstyle-theme');
+			storedVariant = localStorage.getItem('luci-modernstyle-theme-variant');
+		} catch (e) {}
+		/* A manual toggle only applies to the theme variant it was made on. */
+		if (stored && storedVariant !== variant) {
+			stored = null;
+			try {
+				localStorage.removeItem('luci-modernstyle-theme');
+				localStorage.removeItem('luci-modernstyle-theme-variant');
+			} catch (e) {}
+		}
 		var dark = stored === 'dark' ? true :
 			stored === 'light' ? false :
 			configured !== null ? configured === true :

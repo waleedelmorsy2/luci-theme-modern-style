@@ -1,11 +1,13 @@
 /**
- *	Material is a clean HTML5 theme for LuCI. It is based on luci-theme-bootstrap and MUI
+ *	Modern Style is a clean HTML5 theme for LuCI. It is based on
+ *	luci-theme-material, luci-theme-bootstrap and MUI.
  *
- *	luci-theme-material
- *		Copyright 2015 Lutty Yang <lutty@wcan.in>
+ *	luci-theme-modern-style
+ *		Copyright 2015 Lutty Yang <lutty@wcan.in> (luci-theme-material)
+ *		Modern Style modifications by the luci-theme-modern-style contributors.
  *
  *	Have a bug? Please create an issue here on GitHub!
- *		https://github.com/LuttyYang/luci-theme-material/issues
+ *		https://github.com/waleedelmorsy2/luci-theme-modern-style/issues
  *
  *	luci-theme-bootstrap:
  *		Copyright 2008 Steven Barth <steven@midlink.org>
@@ -3254,7 +3256,7 @@ input[name="nslookup"] {
 }
 
 /* --------------------------------------------------------------------------
- * Material refresh: softer surfaces, clearer typography, accessible controls
+ * Modern Style refresh: softer surfaces, clearer typography, accessible controls
  * and a persistent light/dark mode (data-darkmode is set in header.ut).
  * -------------------------------------------------------------------------- */
 

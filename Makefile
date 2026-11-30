@@ -6,12 +6,16 @@
 
 include $(TOPDIR)/rules.mk
 
+# Keep the package name stable even if the checkout directory is renamed.
+LUCI_NAME:=luci-theme-modern-style
+
 LUCI_TITLE:=Modern Style
 LUCI_DEPENDS:=+luci-base
 
 PKG_LICENSE:=Apache-2.0
+LUCI_URL:=https://github.com/waleedelmorsy2/luci-theme-modern-style
 
-define Package/luci-theme-material/postrm
+define Package/luci-theme-modern-style/postrm
 #!/bin/sh
 [ -n "$${IPKG_INSTROOT}" ] || {
 	uci -q delete luci.themes.ModernStyle

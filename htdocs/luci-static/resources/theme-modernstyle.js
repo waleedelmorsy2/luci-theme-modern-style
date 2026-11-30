@@ -4,7 +4,8 @@
 
 return baseclass.extend({
 	__init__() {
-		this.storageKey = 'luci-material-theme';
+		this.storageKey = 'luci-modernstyle-theme';
+		this.variantKey = 'luci-modernstyle-theme-variant';
 		this.button = document.getElementById('theme-toggle');
 		this.media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
@@ -36,6 +37,10 @@ return baseclass.extend({
 		return document.documentElement.getAttribute('data-darkmode') === 'true';
 	},
 
+	variant() {
+		return document.documentElement.getAttribute('data-theme-variant') || 'auto';
+	},
+
 	sync() {
 		if (!this.button)
 			return;
@@ -56,6 +61,7 @@ return baseclass.extend({
 
 		try {
 			localStorage.setItem(this.storageKey, dark ? 'dark' : 'light');
+			localStorage.setItem(this.variantKey, this.variant());
 		}
 		catch (e) {}
 	},
