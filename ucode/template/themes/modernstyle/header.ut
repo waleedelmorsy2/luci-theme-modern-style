@@ -23,7 +23,7 @@
 {%
 	const boardinfo = ubus.call('system', 'board') ?? {};
 	const sysinfo = ubus.call('system', 'info') ?? {};
-	const memory_mb = int((sysinfo.memory_total ?? 0) / 1048576);
+	const memory_mb = int((sysinfo.memory?.total ?? 0) / 1048576);
 	const darkpref = (theme == 'modernstyle-dark' ? 'true' : (theme == 'modernstyle-light' ? 'false' : null));
 
 	http.prepare_content('text/html; charset=UTF-8');
@@ -108,10 +108,10 @@
 							<p class="device-promo-model">{{ striptags(boardinfo.model ?? _('Unknown model')) }}</p>
 							<ul class="device-promo-specs">
 								<li><span>{{ _('Board') }}</span><strong>{{ striptags(boardinfo.board_name ?? '—') }}</strong></li>
-								<li><span>{{ _('Target') }}</span><strong>{{ striptags(boardinfo.target ? `${boardinfo.target}/${boardinfo.subtarget ?? ''}` : '—') }}</strong></li>
+								<li><span>{{ _('Target') }}</span><strong>{{ striptags(boardinfo.release?.target ?? '—') }}</strong></li>
 								<li><span>{{ _('Firmware') }}</span><strong>{{ striptags(version?.distversion ? `${version.distname ?? 'OpenWrt'} ${version.distversion}` : (version?.distname ?? 'OpenWrt')) }}</strong></li>
-								<li><span>{{ _('Memory') }}</span><strong>{{ sysinfo.memory_total ? `${memory_mb} MiB` : '—' }}</strong></li>
-								<li><span>{{ _('Kernel') }}</span><strong>{{ striptags(sysinfo.kernel ?? '—') }}</strong></li>
+								<li><span>{{ _('Memory') }}</span><strong>{{ sysinfo.memory?.total ? `${memory_mb} MiB` : '—' }}</strong></li>
+								<li><span>{{ _('Kernel') }}</span><strong>{{ striptags(boardinfo.kernel ?? sysinfo.kernel ?? '—') }}</strong></li>
 							</ul>
 						</div>
 						<span class="device-promo-mark">OpenWrt</span>
